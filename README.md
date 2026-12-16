@@ -33,11 +33,13 @@ Open `http://localhost:3001` in your browser.
 
 ## Deploying to Vercel
 
-The Vercel configuration builds the Vite frontend as a static site and deploys
-`api/[...path].ts` as the Express API function, so `/api/*` requests reach the
-backend. In the Vercel project settings, set `JWT_SECRET` to a long, random
-secret before deploying (for example, generate one with
-`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`).
+The Vercel configuration builds the Vite frontend as a static site and rewrites
+`/api/*` requests to the Express API function. In the Vercel project settings,
+set `JWT_SECRET` to a long, random secret before deploying. Generate one with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
 Vercel function filesystems are temporary. SalonBook currently uses a local
 JSON file for its database and local uploads, so user accounts, appointments,
