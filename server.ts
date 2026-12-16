@@ -47,7 +47,7 @@ import {
 const PORT = Number(process.env.PORT || 3001);
 const isProduction = process.env.NODE_ENV === 'production';
 
-const app = express();
+export const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
@@ -93,7 +93,7 @@ const MIME_BY_EXT: Record<string, string> = {
   webp: 'image/webp',
 };
 
-app.get('/uploads/:filename', (req: Request, res: Response) => {
+app.get(['/uploads/:filename', '/api/uploads/:filename'], (req: Request, res: Response) => {
   const filename = req.params.filename || '';
   if (!UPLOAD_FILENAME_RE.test(filename)) {
     res.status(400).json({ message: 'Invalid image filename.' });
@@ -505,7 +505,7 @@ app.post('/api/uploads/image', (req: Request, res: Response) => {
         return;
       }
       fs.writeFileSync(target, req.file.buffer);
-      res.status(201).json({ url: `/uploads/${filename}`, provider: 'local' });
+      res.status(201).json({ url: `/api/uploads/${filename}`, provider: 'local' });
     } catch {
       res.status(500).json({ message: 'Failed to save uploaded image.' });
     }
@@ -1170,7 +1170,11 @@ async function startServer(): Promise<void> {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start SalonBook server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start SalonBook server:', err);
+    process.exit(1);
+  });
+}
+
+export default app;

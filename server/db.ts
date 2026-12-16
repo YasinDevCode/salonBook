@@ -30,7 +30,9 @@ export interface DatabaseSchema {
   transactions: Transaction[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'salonbook-data')
+  : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'salonbook.json');
 export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 
