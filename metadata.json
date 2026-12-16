@@ -1,0 +1,6 @@
+{
+  "name": "SalonBook",
+  "description": "A serene salon appointment booking platform for exploring curated treatments, scheduling appointments, and completing verified online payments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
