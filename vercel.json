@@ -5,12 +5,12 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/api/:path((?!_handler).*)",
-      "destination": "/api/_handler?__route=:path*"
+      "source": "/api/:path((?!dispatcher).*)",
+      "destination": "/api/dispatcher?__route=:path*"
     },
     {
       "source": "/uploads/:filename",
-      "destination": "/api/_handler?__route=uploads/:filename"
+      "destination": "/api/dispatcher?__route=uploads/:filename"
     }
   ]
 }
